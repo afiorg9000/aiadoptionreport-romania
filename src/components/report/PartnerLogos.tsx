@@ -1,4 +1,5 @@
-import llpaLogo from "@/assets/llpa-logo-white.svg";
+import llpaLogoWhite from "@/assets/llpa-logo-white.svg";
+import llpaLogoDark from "@/assets/llpa-logo-dark.svg";
 import bittnetLogoRed from "@/assets/bittnet-logo-red.png";
 import bittnetLogoWhite from "@/assets/bittnet-logo-white.png";
 import { cn } from "@/lib/utils";
@@ -46,13 +47,9 @@ const PartnerLogos = ({
       )}
     >
       <img
-        src={llpaLogo}
+        src={isDark ? llpaLogoWhite : llpaLogoDark}
         alt="LLPA"
-        className={cn(
-          llpaClass,
-          "w-auto shrink-0",
-          !isDark && "brightness-0 opacity-80",
-        )}
+        className={cn(llpaClass, "w-auto shrink-0")}
       />
       <span
         className={cn(
