@@ -32,10 +32,10 @@ const Hero = () => {
             Global Patterns, Barriers, and Outlook
           </p>
 
-          <div className="mb-16">
+          <div className="mb-16 flex justify-center">
             <a
               href="#ai-lens-romania"
-              className="group inline-block max-w-lg rounded-xl border border-slate-700/80 bg-slate-800/40 px-8 py-6 text-left transition-colors hover:border-slate-600 hover:bg-slate-800/60 border-l-[3px] border-l-red-500/50"
+              className="group block w-full max-w-lg rounded-xl border border-slate-700/80 bg-slate-800/40 px-8 py-6 text-center transition-colors hover:border-slate-600 hover:bg-slate-800/60 border-t-[3px] border-t-red-500/50"
             >
               <p className="text-slate-500 text-xs font-medium tracking-widest uppercase mb-2">
                 Co-published market deep-dive
