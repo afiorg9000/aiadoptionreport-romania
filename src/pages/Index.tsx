@@ -2,6 +2,7 @@ import Header from "@/components/report/Header";
 import Hero from "@/components/report/Hero";
 import ExecutiveSummary from "@/components/report/ExecutiveSummary";
 import Methodology from "@/components/report/Methodology";
+import RomaniaLens from "@/components/report/RomaniaLens";
 import TableOfContents from "@/components/report/TableOfContents";
 import GlobalAILandscape from "@/components/report/GlobalAILandscape";
 import BarriersToAdoption from "@/components/report/BarriersToAdoption";
@@ -34,6 +35,7 @@ const ReportContent = () => {
               <AdoptionPhases />
               <FutureOutlook />
               <Conclusion />
+              <RomaniaLens />
               <References />
               <Methodology />
             </div>

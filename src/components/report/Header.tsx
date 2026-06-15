@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
-import llpaLogo from "@/assets/llpa-logo-white.svg";
+import PartnerLogos from "./PartnerLogos";
 
 const Header = () => {
   const { pathname } = useLocation();
@@ -15,16 +15,21 @@ const Header = () => {
       </a>
       <header className="fixed top-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-700/50">
         <div className="container">
-          <div className="flex items-center justify-between h-14">
+          <div className="flex items-center justify-between min-h-14 py-2 gap-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="flex items-center gap-2"
+              className="flex items-center gap-3 min-w-0"
             >
-              <img src={llpaLogo} alt="LLPA" className="h-7" />
-              <span className="text-slate-500 text-sm hidden sm:inline">|</span>
-              <span className="font-body text-sm font-medium text-white/90 hidden sm:inline">
+              <PartnerLogos
+                variant="dark"
+                size="lg"
+                layout="horizontal"
+                className="shrink-0"
+              />
+              <span className="text-slate-600 text-sm hidden sm:inline">|</span>
+              <span className="font-body text-sm font-medium text-white/90 hidden sm:inline truncate">
                 Enterprise AI Adoption Report 2025
               </span>
             </motion.div>
@@ -59,6 +64,12 @@ const Header = () => {
                 className="font-body text-sm text-slate-400 hover:text-white transition-colors hidden md:block"
               >
                 References
+              </a>
+              <a
+                href={sectionHref("ai-lens-romania")}
+                className="font-body text-sm text-red-400 hover:text-red-300 transition-colors hidden lg:block font-semibold"
+              >
+                AI Lens
               </a>
 
             </motion.nav>

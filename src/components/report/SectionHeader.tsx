@@ -7,9 +7,10 @@ interface SectionHeaderProps {
   title: string;
   subtitle?: string;
   id?: string;
+  lens?: boolean;
 }
 
-const SectionHeader = ({ sectionNumber, label, title, subtitle, id }: SectionHeaderProps) => {
+const SectionHeader = ({ sectionNumber, label, title, subtitle, id, lens }: SectionHeaderProps) => {
   const colorClasses = getSectionColorClasses(sectionNumber);
 
   return (
@@ -21,7 +22,7 @@ const SectionHeader = ({ sectionNumber, label, title, subtitle, id }: SectionHea
       transition={{ duration: 0.6 }}
       className="mb-12"
     >
-      <span className={`${typography.sectionLabel} ${colorClasses.text}`}>
+      <span className={`${typography.sectionLabel} ${lens ? "text-red-600" : colorClasses.text}`}>
         {label}
       </span>
       <h2 className={typography.sectionTitle}>{title}</h2>

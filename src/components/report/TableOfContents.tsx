@@ -59,6 +59,20 @@ const tocData: TocItem[] = [
     title: "Conclusion",
   },
   {
+    id: "ai-lens-romania",
+    title: "AI Lens on Romania",
+    items: [
+      { id: "ro-about", title: "About this lens" },
+      { id: "ro-section-1", title: "R1 · What we found" },
+      { id: "ro-section-2", title: "R2 · What it means" },
+      { id: "ro-section-3", title: "R3 · Why the gap exists" },
+      { id: "ro-section-4", title: "R4 · How Romania compares" },
+      { id: "ro-section-5", title: "R5 · What we couldn't determine" },
+      { id: "ro-methodology", title: "Method and sources" },
+      { id: "bittnet-contact", title: "Bittnet contact" },
+    ],
+  },
+  {
     id: "references",
     title: "References",
   },
@@ -86,14 +100,15 @@ const TocItemComponent = ({ item, depth = 0 }: { item: TocItem; depth?: number }
         data-toc-target={item.id}
         className={`
           flex items-start gap-2 text-left w-full group transition-colors
-          ${isMainSection ? "font-semibold text-foreground hover:text-llpa-orange py-2" : ""}
+          ${item.id === "ai-lens-romania" ? "font-semibold text-red-700 hover:text-red-800 py-2 text-lg" : ""}
+          ${isMainSection && item.id !== "ai-lens-romania" ? "font-semibold text-foreground hover:text-llpa-orange py-2" : ""}
           ${isSubSection ? "font-medium text-foreground/80 hover:text-llpa-orange py-1.5" : ""}
           ${depth >= 2 ? "text-sm text-muted-foreground hover:text-llpa-blue py-1" : ""}
         `}
       >
         <ChevronRight className={`
           w-3 h-3 mt-1.5 flex-shrink-0 transition-colors
-          ${isMainSection ? "text-llpa-orange" : "text-llpa-blue/50 group-hover:text-llpa-blue"}
+          ${item.id === "ai-lens-romania" ? "text-red-600" : isMainSection ? "text-llpa-orange" : "text-llpa-blue/50 group-hover:text-llpa-blue"}
         `} />
         <span className="font-body">{item.title}</span>
       </button>

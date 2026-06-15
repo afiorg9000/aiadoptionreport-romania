@@ -54,6 +54,16 @@ const Conclusion = () => {
               The report&apos;s job was to map that terrain, not to pretend the map is simpler than
               the territory.
             </p>
+
+            <div className="mt-10 pt-8 border-t border-border">
+              <p className={typography.body}>
+                Those conclusions rest on cross-market evidence. What follows —{" "}
+                <strong>AI Lens on Romania</strong>, co-published with Bittnet — applies the same
+                framework to a single market: enterprise adoption at the EU&apos;s lowest rate, a
+                wide internal spread between capital and regions, and a mid-market layer the public
+                record barely describes.
+              </p>
+            </div>
           </div>
 
         </motion.div>

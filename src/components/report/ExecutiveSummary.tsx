@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { typography, spacing } from "./styles";
 import CitationLink from "./CitationLink";
+import RomaniaLensPromoCard from "./RomaniaLensPromoCard";
 
 const ExecutiveSummary = () => {
   return (
@@ -194,6 +195,8 @@ const ExecutiveSummary = () => {
 
             </ul>
           </motion.div>
+
+          <RomaniaLensPromoCard />
 
         </div>
       </div>

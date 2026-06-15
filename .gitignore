@@ -11,6 +11,9 @@ dist/
 # Stray nested clone (created during agent setup; keep out of repo)
 aiadoptionreport/
 
+# Temporary asset extraction
+tmp/
+
 # Editor / OS noise
 .DS_Store
 .vscode/

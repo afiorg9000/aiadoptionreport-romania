@@ -3,7 +3,7 @@ import { typography } from "./styles";
 
 interface Column {
   key: string;
-  header: string;
+  header: React.ReactNode;
   width?: string;
   align?: "left" | "center" | "right";
 }
@@ -12,18 +12,27 @@ interface DataTableStandardProps {
   columns: Column[];
   data: Record<string, React.ReactNode>[];
   rowClassName?: (row: Record<string, React.ReactNode>, index: number) => string;
+  headerRowClassName?: string;
+  cellClassName?: (
+    row: Record<string, React.ReactNode>,
+    rowIdx: number,
+    colKey: string,
+    colIdx: number
+  ) => string | undefined;
 }
 
 const DataTableStandard = ({
   columns,
   data,
   rowClassName,
+  headerRowClassName,
+  cellClassName,
 }: DataTableStandardProps) => {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b-2 border-foreground">
+          <tr className={`border-b border-border ${headerRowClassName || "border-b-2 border-foreground"}`}>
             {columns.map((col, idx) => (
               <th
                 key={col.key}
@@ -33,7 +42,7 @@ const DataTableStandard = ({
                     : idx === columns.length - 1
                       ? "pl-4 text-left"
                       : "px-4 text-left"
-                } ${col.width || ""}`}
+                } ${col.width || ""} ${cellClassName?.({}, -1, col.key, idx) || ""}`}
               >
                 {col.header}
               </th>
@@ -55,7 +64,7 @@ const DataTableStandard = ({
                       : colIdx === columns.length - 1
                         ? "pl-4 text-muted-foreground"
                         : "px-4 text-muted-foreground"
-                  }`}
+                  } ${cellClassName?.(row, rowIdx, col.key, colIdx) || ""}`}
                 >
                   {row[col.key]}
                 </td>

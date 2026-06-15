@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import llpaLogo from "@/assets/llpa-logo-white.svg";
+import PartnerLogos from "./PartnerLogos";
 
 const Hero = () => {
   return (
@@ -11,8 +11,12 @@ const Hero = () => {
           transition={{ duration: 0.6 }}
           className="max-w-4xl mx-auto text-center"
         >
-          {/* Logo */}
-          <img src={llpaLogo} alt="LLPA" className="h-12 mx-auto mb-8" />
+          <PartnerLogos
+            variant="dark"
+            size="xl"
+            layout="horizontal"
+            className="justify-center gap-4 mb-8"
+          />
 
           {/* Report Type */}
           <p className="text-slate-400 text-sm font-medium tracking-widest uppercase mb-6">

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLPA Style Guide — Enterprise AI Adoption Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --llpa-orange: #E85C2B;
+      --llpa-green: #73BF39;
+      --llpa-blue: #209FDF;
+      --llpa-yellow: #E8B520;
+      --dark: #1C2530;
+      --muted: #67737E;
+      --border: #E0E5EC;
+      --muted-bg: #F0F2F5;
+      --white: #FFFFFF;
+      --footer: #020617;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+    h1 { font-size: 42px; line-height: 1.15; }
+    h2 { font-size: 28px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+    h3 { font-size: 18px; margin: 24px 0 12px; }
+    p { margin-bottom: 12px; color: var(--muted); }
+    .lead { font-size: 16px; color: var(--dark); }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 56px;
+    }
+
+    .page-break { page-break-before: always; break-before: page; }
+
+    .cover {
+      min-height: 100vh;
+      background: var(--footer);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 56px;
+      max-width: none;
+    }
+
+    .cover img { height: 48px; margin-bottom: 48px; }
+    .cover h1 { color: var(--white); margin-bottom: 12px; }
+    .cover .subtitle { font-size: 20px; color: #94a3b8; margin-bottom: 48px; }
+    .cover .meta { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+    .gradient-bar {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--llpa-orange), var(--llpa-green), var(--llpa-blue), var(--llpa-yellow));
+      margin-top: 48px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 20px 0 32px;
+    }
+
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .swatch-color { height: 72px; }
+    .swatch-info { padding: 12px 14px; background: var(--white); }
+    .swatch-name { font-weight: 600; font-size: 13px; color: var(--dark); }
+    .swatch-hex { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    .swatch-use { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th { background: var(--llpa-blue); color: white; font-weight: 600; }
+    td { color: var(--dark); }
+    td.mono { font-family: ui-monospace, monospace; font-size: 12px; }
+
+    .type-sample { margin: 16px 0 24px; padding: 20px; background: var(--muted-bg); border-radius: 12px; }
+    .type-row { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .type-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .type-meta { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: ui-monospace, monospace; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--llpa-blue);
+      margin-bottom: 8px;
+    }
+
+    .component-grid { display: grid; gap: 16px; margin: 20px 0; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(28, 37, 48, 0.06);
+    }
+
+    .callout-green {
+      border-left: 4px solid var(--llpa-green);
+      background: var(--white);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .callout-title { font-weight: 600; font-size: 13px; color: var(--dark); margin-bottom: 6px; }
+    .callout-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    .citation { font-size: 11px; color: var(--llpa-blue); font-weight: 500; vertical-align: super; }
+
+    .tier-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .tier-dot { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+
+    .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .do { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; }
+    .dont { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 16px; }
+    .do h4, .dont h4 { font-family: Inter, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .do h4 { color: #166534; }
+    .dont h4 { color: #991b1b; }
+    .do li, .dont li { font-size: 12px; color: var(--dark); margin-left: 16px; margin-bottom: 4px; }
+
+    .footer-note {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm 12mm; }
+      .page { padding: 0; max-width: none; }
+      .cover { min-height: auto; padding: 48px 0; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="cover page">
+    <img src="../src/assets/llpa-logo-white.svg" alt="LLPA" />
+    <p class="meta">Style Guide</p>
+    <h1>Enterprise AI Adoption Report</h1>
+    <p class="subtitle">Visual identity, typography, and voice for report materials and infographics</p>
+    <p class="meta">LLPA — Leading Learning Partners Association · March 2026</p>
+    <div class="gradient-bar"></div>
+  </section>
+
+  <section class="page page-break">
+    <h2>Brand overview</h2>
+    <p class="lead">This guide defines the visual and verbal system used in the Enterprise AI Adoption Report 2025 and derivative materials (infographics, slides, social assets).</p>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Full title</td><td>Enterprise AI Adoption Report 2025</td></tr>
+      <tr><td>Subtitle</td><td>Global Patterns, Barriers, and Outlook</td></tr>
+      <tr><td>Publisher</td><td>LLPA — Leading Learning Partners Association</td></tr>
+      <tr><td>Published</td><td>March 2026</td></tr>
+      <tr><td>Coverage</td><td>Global Enterprise</td></tr>
+    </table>
+
+    <h3>Design principles</h3>
+    <ul style="margin-left: 20px; color: var(--muted); font-size: 13px;">
+      <li style="margin-bottom: 6px;"><strong style="color: var(--dark);">Evidence-first.</strong> Government and peer-reviewed sources lead; consulting surveys are secondary.</li>
+      <li style="margin-bottom: 6px;"><strong style="color: var(--dark);">Restrained color.</strong> Brand palette accents data and structure — not decoration.</li>
+      <li style="margin-bottom: 6px;"><strong style="color: var(--dark);">Editorial typography.</strong> Playfair Display for authority; Inter for clarity at small sizes.</li>
+      <li><strong style="color: var(--dark);">Honest framing.</strong> Adoption is broad; measurable value is narrow — say both.</li>
+    </ul>
+  </section>
+
+  <section class="page page-break">
+    <h2>Colour palette</h2>
+    <h3>Primary brand colours</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E85C2B"></div>
+        <div class="swatch-info"><div class="swatch-name">LLPA Orange</div><div class="swatch-hex">#E85C2B · hsl(14, 80%, 55%)</div><div class="swatch-use">Accents, Section 1, Tier 4 (Nascent)</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#73BF39"></div>
+        <div class="swatch-info"><div class="swatch-name">LLPA Green</div><div class="swatch-hex">#73BF39 · hsl(100, 55%, 50%)</div><div class="swatch-use">Success, Tier 1 (Leaders), positive data</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#209FDF"></div>
+        <div class="swatch-info"><div class="swatch-name">LLPA Blue</div><div class="swatch-hex">#209FDF · hsl(200, 75%, 50%)</div><div class="swatch-use">Links, citations, Tier 2 (Advanced), CTAs</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E8B520"></div>
+        <div class="swatch-info"><div class="swatch-name">LLPA Yellow</div><div class="swatch-hex">#E8B520 · hsl(42, 95%, 55%)</div><div class="swatch-use">Warnings, Tier 3 (Emerging), caution callouts</div></div>
+      </div>
+    </div>
+
+    <h3>Neutrals</h3>
+    <table>
+      <tr><th>Name</th><th>Hex</th><th>Use</th></tr>
+      <tr><td>Dark (headings / body)</td><td class="mono">#1C2530</td><td>Primary text</td></tr>
+      <tr><td>Muted text</td><td class="mono">#67737E</td><td>Captions, secondary labels</td></tr>
+      <tr><td>Border / divider</td><td class="mono">#E0E5EC</td><td>Tables, card outlines</td></tr>
+      <tr><td>Muted background</td><td class="mono">#F0F2F5</td><td>Callout boxes, notes</td></tr>
+      <tr><td>Hero / footer dark</td><td class="mono">#020617</td><td>Cover, footer sections</td></tr>
+    </table>
+
+    <h3>Brand gradient</h3>
+    <p>Four-stop left-to-right bar used on cover and decorative elements:</p>
+    <div style="height: 24px; border-radius: 8px; background: linear-gradient(90deg, #E85C2B, #73BF39, #209FDF, #E8B520); margin: 12px 0 24px;"></div>
+    <p style="font-size: 12px;">CSS: <code style="font-size: 11px;">linear-gradient(90deg, #E85C2B, #73BF39, #209FDF, #E8B520)</code></p>
+  </section>
+
+  <section class="page page-break">
+    <h2>Maturity tier colours</h2>
+    <p>Use these consistently on maps, charts, and tier badges. Always pair colour with the tier label.</p>
+    <div style="margin: 20px 0;">
+      <div class="tier-row"><div class="tier-dot" style="background:#73BF39"></div><strong>Tier 1 — Leaders</strong> <span style="color:var(--muted); margin-left: 8px;">#73BF39</span></div>
+      <div class="tier-row"><div class="tier-dot" style="background:#209FDF"></div><strong>Tier 2 — Advanced</strong> <span style="color:var(--muted); margin-left: 8px;">#209FDF</span></div>
+      <div class="tier-row"><div class="tier-dot" style="background:#E8B520"></div><strong>Tier 3 — Emerging</strong> <span style="color:var(--muted); margin-left: 8px;">#E8B520</span></div>
+      <div class="tier-row"><div class="tier-dot" style="background:#E85C2B"></div><strong>Tier 4 — Nascent</strong> <span style="color:var(--muted); margin-left: 8px;">#E85C2B</span></div>
+    </div>
+
+    <h3>Section accent rotation</h3>
+    <table>
+      <tr><th>Section</th><th>Accent colour</th></tr>
+      <tr><td>Section 1 — Global landscape</td><td>Orange</td></tr>
+      <tr><td>Section 2 — Barriers</td><td>Blue</td></tr>
+      <tr><td>Section 3 — Productivity evidence</td><td>Yellow</td></tr>
+      <tr><td>Section 4 — Value-realizing minority</td><td>Green</td></tr>
+    </table>
+  </section>
+
+  <section class="page page-break">
+    <h2>Typography</h2>
+    <table>
+      <tr><th>Role</th><th>Font</th><th>Source</th></tr>
+      <tr><td>Headings / display</td><td><strong>Playfair Display</strong></td><td>Google Fonts</td></tr>
+      <tr><td>Body / UI / labels</td><td><strong>Inter</strong></td><td>Google Fonts</td></tr>
+    </table>
+
+    <div class="type-sample">
+      <div class="type-row">
+        <h1 style="font-size: 48px;">Enterprise AI Adoption Report 2025</h1>
+        <div class="type-meta">H1 · Playfair Display · Bold 700 · 48–56px</div>
+      </div>
+      <div class="type-row">
+        <h2 style="font-size: 34px; border: none; padding: 0; margin: 0;">The productivity evidence gap</h2>
+        <div class="type-meta">H2 · Playfair Display · SemiBold 600 · 32–36px</div>
+      </div>
+      <div class="type-row">
+        <h3 style="margin: 0;">3.1 Task-level gains (micro evidence)</h3>
+        <div class="type-meta">H3 · Playfair Display · Medium 500 · 22–24px</div>
+      </div>
+      <div class="type-row">
+        <p class="section-label" style="margin-bottom: 0;">Section 3</p>
+        <div class="type-meta">Section label · Inter · SemiBold 600 · 11–12px · uppercase · wide tracking</div>
+      </div>
+      <div class="type-row">
+        <p style="color: var(--muted); margin: 0; font-size: 15px;">Most organizations report using AI in some form, but only a small minority can point to measurable financial impact.</p>
+        <div class="type-meta">Body · Inter · Regular 400 · 15–16px · leading relaxed</div>
+      </div>
+      <div class="type-row">
+        <p style="color: var(--muted); margin: 0; font-size: 13px;">Tier A/B — Eurostat Dec 2025 release; firm-level adoption 20.0%.</p>
+        <div class="type-meta">Caption · Inter · Regular 400 · 13–14px</div>
+      </div>
+      <div class="type-row">
+        <p style="margin: 0;"><span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 36px; color: var(--dark);">20.0%</span> <span style="color: var(--muted); font-size: 14px;">EU enterprise AI adoption</span></p>
+        <div class="type-meta">Stat callout · Playfair Display Bold · Inter label</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page page-break">
+    <h2>UI components</h2>
+
+    <h3>Practice callout (border-left card)</h3>
+    <div class="callout-green">
+      <div class="callout-title">They redesign workflows rather than layering AI onto existing ones.</div>
+      <div class="callout-body">High performers rework an end-to-end process around AI rather than bolt a tool onto an unchanged workflow.<span class="citation">[26]</span></div>
+    </div>
+
+    <h3>Standard card</h3>
+    <div class="card">
+      <p style="font-size: 13px; color: var(--muted); margin: 0;">None of this is a recipe that guarantees the result — these practices are correlated with success, not proven to cause it.</p>
+    </div>
+
+    <h3>Data table</h3>
+    <table>
+      <tr><th>Tier</th><th>Label</th><th>EU adoption range</th></tr>
+      <tr><td>1</td><td>Leaders</td><td>35–42%</td></tr>
+      <tr><td>2</td><td>Advanced</td><td>23–34%</td></tr>
+      <tr><td>3</td><td>Emerging</td><td>10–22%</td></tr>
+      <tr><td>4</td><td>Nascent</td><td>&lt;10%</td></tr>
+    </table>
+
+    <h3>Citations</h3>
+    <p style="font-size: 14px; color: var(--muted);">Inline superscript links in LLPA Blue, medium weight: about 89% reported no return<span class="citation">[1]</span>.</p>
+  </section>
+
+  <section class="page page-break">
+    <h2>Voice &amp; tone</h2>
+    <p class="lead">Lead with the adoption–value gap: broad use, narrow measurable return.</p>
+
+    <div class="do-dont">
+      <div class="do">
+        <h4>Do</h4>
+        <ul>
+          <li>Use government firm-level figures (~17–20% EU/US) as adoption headlines</li>
+          <li>Name tiers: Leaders / Advanced / Emerging / Nascent</li>
+          <li>Mark evidence tier (A / B / C) on survey claims</li>
+          <li>Say "most firms use AI; most cannot yet show a return"</li>
+        </ul>
+      </div>
+      <div class="dont">
+        <h4>Avoid</h4>
+        <ul>
+          <li>Leading with 88% "any use" consulting figures without context</li>
+          <li>Implying AI failure — often the issue is shallow deployment</li>
+          <li>Numbered tiers without labels ("Tier 2" alone)</li>
+          <li>Hype language ("revolutionary", "unprecedented") without citation</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Evidence tiers</h3>
+    <table>
+      <tr><th>Tier</th><th>Sources</th><th>Use</th></tr>
+      <tr><td><strong>A</strong></td><td>Government stats, peer-reviewed studies</td><td>Headline claims</td></tr>
+      <tr><td><strong>B</strong></td><td>McKinsey, BCG, Gartner, Deloitte, PwC</td><td>Supporting evidence</td></tr>
+      <tr><td><strong>C</strong></td><td>Vendor surveys, field notes, forecasts</td><td>Color only — not anchors</td></tr>
+    </table>
+
+    <h3>Key reference stats</h3>
+    <table>
+      <tr><th>Stat</th><th>Value</th><th>Source</th></tr>
+      <tr><td>EU enterprise AI adoption</td><td>20.0%</td><td>Eurostat, Dec 2025</td></tr>
+      <tr><td>NBER — no productivity impact</td><td>~89%</td><td>NBER w34836</td></tr>
+      <tr><td>MIT — no GenAI ROI</td><td>~95%</td><td>MIT Project NANDA</td></tr>
+      <tr><td>Value-realizing minority</td><td>~5–6%</td><td>BCG / McKinsey / MIT</td></tr>
+      <tr><td>Markets classified</td><td>66</td><td>LLPA tier framework</td></tr>
+    </table>
+
+    <p class="footer-note">LLPA Style Guide · Enterprise AI Adoption Report 2025 · Generated from project design tokens (src/index.css, styles.ts, BRAND-IDENTITY.md)</p>
+  </section>
+
+</body>
+</html>

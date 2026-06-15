@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ChevronRight, ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import PartnerLogos from "./PartnerLogos";
 
 type NavItem = {
   id: string;
@@ -56,6 +57,20 @@ const navData: NavItem[] = [
     ],
   },
   { id: "conclusion", title: "Conclusion" },
+  {
+    id: "ai-lens-romania",
+    title: "AI Lens on Romania",
+    items: [
+      { id: "ro-about", title: "About" },
+      { id: "ro-section-1", title: "R1 · Found" },
+      { id: "ro-section-2", title: "R2 · Means" },
+      { id: "ro-section-3", title: "R3 · Why" },
+      { id: "ro-section-4", title: "R4 · Compare" },
+      { id: "ro-section-5", title: "R5 · Gaps" },
+      { id: "ro-methodology", title: "Sources" },
+      { id: "bittnet-contact", title: "Bittnet contact" },
+    ],
+  },
   { id: "references", title: "References" },
   { id: "methodology", title: "Methodology" },
 ];
@@ -116,9 +131,13 @@ const NavItemComponent = ({
             !hasChildren && "pl-4",
             depth === 0 && "font-medium",
             isActive
-              ? "text-llpa-blue font-medium"
+              ? item.id === "ai-lens-romania"
+                ? "text-red-600 font-semibold"
+                : "text-llpa-blue font-medium"
               : hasActiveChild
               ? "text-foreground"
+              : item.id === "ai-lens-romania"
+              ? "text-red-600/90 hover:text-red-700 font-semibold text-sm"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
@@ -239,6 +258,9 @@ const SidebarNav = () => {
 
   const navContent = (
     <div className="px-2 py-2 overflow-y-auto h-full">
+      <div className="px-1 mb-4 pb-3 border-b border-border">
+        <PartnerLogos variant="light" size="sm" className="items-start" />
+      </div>
       <p className="text-xs font-semibold tracking-wider uppercase text-muted-foreground mb-3 px-1">
         Contents
       </p>
